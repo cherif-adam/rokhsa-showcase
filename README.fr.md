@@ -10,7 +10,7 @@ Il se connecte avec les informations de son reçu, puis voit où en est le dossi
 >
 > **Le code source est privé. Je peux le montrer en entretien ou donner un accès sur demande.**
 
-![Démonstration : accueil, connexion, dossier avec pièces manquantes, le même en arabe, puis un permis remis](media/demo.gif)
+![Démonstration : accueil, connexion, dossier avec pièces manquantes, le même en arabe, puis la maison qui avance étape par étape jusqu'à sa porte d'entrée bleue](media/demo.gif)
 
 ## Captures d'écran
 
@@ -18,9 +18,13 @@ Il se connecte avec les informations de son reçu, puis voit où en est le dossi
 |---|---|
 | ![Page d'accueil](media/1-home.png) | ![Page de connexion](media/2-login.png) |
 
-| Dossier avec pièces manquantes | Permis remis : le dessin de la maison est complet |
+| Dossier avec pièces manquantes : un mur manque aussi | Étude technique : le rez-de-chaussée est construit |
 |---|---|
-| ![Dossier qui demande deux pièces](media/3-file.png) | ![Permis remis](media/6-delivered.png) |
+| ![Dossier qui demande deux pièces](media/3-file.png) | ![Dossier en étude technique, avec la maquette du rez-de-chaussée](media/7-model.png) |
+
+| Permis remis : la porte d'entrée bleue | Comment marche la maison |
+|---|---|
+| ![Permis remis](media/6-delivered.png) | **La maison avance avec le dossier.** Une maquette d'architecte gagne une partie à chaque étape, puis la porte d'entrée apparaît. C'est **une image 3D faite avec Blender**, pas une photo. Un dessin en lignes, tiré du même modèle 3D, arrive avec le texte ; l'image apparaît par-dessus, 60 Ko au maximum. Sur un réseau lent, les lignes restent, et la page dit toujours tout en texte. |
 
 | En arabe sur téléphone | PDF en arabe |
 |---|---|
@@ -58,13 +62,14 @@ PHP 8.4 · Laravel 13 · Blade · Tailwind CSS 4 · un peu de JavaScript simple 
 
 ## Qualité
 
-- **839 tests** (2460 assertions) réussis sur MySQL, le 22 décembre 2026.
+- **866 tests** (2586 assertions) réussis sur MySQL, le 22 décembre 2026.
 - L'analyse statique (Larastan niveau 6) et le style de code (Pint) passent.
+- La maison a son propre test dans Chromium et WebKit : image cassée, réseau lent, économie de données, sans JavaScript, animations réduites.
 - GitHub Actions lance ces vérifications à chaque push sur le dépôt privé.
 
 ## Ce qui marche aujourd'hui, et ce qui ne marche pas
 
-**Marche :** connexion du citoyen, page du dossier (étape, pièces, décision, historique), dessin de la maison, impression et PDF, français, arabe et anglais, données de démonstration fictives.
+**Marche :** connexion du citoyen, page du dossier (étape, pièces, décision, historique), une maison qui avance avec le dossier, impression et PDF, français, arabe et anglais, données de démonstration fictives.
 
 **Prévu, pas encore construit :** espace des agents, import des dossiers depuis un logiciel existant, assistant IA, démonstration en ligne.
 

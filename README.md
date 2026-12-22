@@ -10,7 +10,7 @@ They log in with what is printed on the receipt, then see where the file is, wha
 >
 > **The source code is private. I can show it in an interview or give access on request.**
 
-![Demo: home page, login, a file with missing documents, the same file in Arabic, then a delivered permit](media/demo.gif)
+![Demo: home page, login, a file with missing documents, the same file in Arabic, then the house that grows stage by stage up to its blue front door](media/demo.gif)
 
 ## Screenshots
 
@@ -18,9 +18,13 @@ They log in with what is printed on the receipt, then see where the file is, wha
 |---|---|
 | ![Home page](media/1-home.png) | ![Login page](media/2-login.png) |
 
-| File with missing documents | Permit delivered: the house drawing is complete |
+| File with missing documents: one wall is missing too | Technical review: the ground floor is up |
 |---|---|
-| ![File page asking for two documents](media/3-file.png) | ![Delivered permit](media/6-delivered.png) |
+| ![File page asking for two documents](media/3-file.png) | ![File page in technical review, with the model of the ground floor](media/7-model.png) |
+
+| Permit delivered: the blue front door | How the house works |
+|---|---|
+| ![Delivered permit](media/6-delivered.png) | **The house grows with the file.** An architect's model gains one part at each stage, then the front door appears. It is **a 3D image made with Blender**, not a photo. A line drawing from the same 3D model loads with the text; the image appears over it, 60 KB at most. On a slow network the lines simply stay, and the page still says everything in text. |
 
 | Arabic on a phone | Arabic PDF |
 |---|---|
@@ -58,13 +62,14 @@ PHP 8.4 · Laravel 13 · Blade · Tailwind CSS 4 · a little plain JavaScript ·
 
 ## Quality
 
-- **839 tests** (2460 assertions) passed on MySQL, 22 December 2026.
+- **866 tests** (2586 assertions) passed on MySQL, 22 December 2026.
 - Static analysis (Larastan level 6) and code style (Pint) pass.
+- The house has its own browser test, in Chromium and WebKit: broken picture, slow network, data saver, no JavaScript, reduced motion.
 - GitHub Actions runs these checks on every push to the private repository.
 
 ## What works today, and what does not
 
-**Works:** citizen login, file page (stage, documents, decision, history), house drawing, print view and PDF, French, Arabic and English, fictional demo data.
+**Works:** citizen login, file page (stage, documents, decision, history), a house that grows with the file, print view and PDF, French, Arabic and English, fictional demo data.
 
 **Planned, not built:** staff back office, import of files from existing software, AI assistant, online demo.
 
